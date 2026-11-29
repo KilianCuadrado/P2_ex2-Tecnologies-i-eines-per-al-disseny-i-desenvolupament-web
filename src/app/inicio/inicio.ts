@@ -2,11 +2,11 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ALBUMS_DATA } from '../data/albums.data';
-import { GalleryComponent } from '../gallery/gallery';
 import { AudioPlayerComponent } from '../audio-player/audio-player';
+import { VideoPlayerComponent } from '../video-player/video-player';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, GalleryComponent, AudioPlayerComponent],
+  imports: [ReactiveFormsModule, RouterLink, AudioPlayerComponent, VideoPlayerComponent],
   selector: 'app-inicio',
   templateUrl: './inicio.html',
 })

@@ -1,0 +1,65 @@
+<section
+  #videoContainer
+  id="video-player"
+  class="mx-auto max-w-6xl scroll-mt-24 border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8"
+  aria-labelledby="video-player-title"
+>
+  <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">
+        En directo
+      </p>
+      <h2 id="video-player-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">
+        Concierto destacado
+      </h2>
+    </div>
+  </div>
+
+  <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
+    <div class="overflow-hidden rounded-xl border border-zinc-300 bg-zinc-950 shadow-lg dark:border-zinc-800">
+      @if (isIntersecting()) {
+        <video
+          controls
+          preload="none"
+          [poster]="videoInfo.poster"
+          class="aspect-video w-full bg-zinc-950 object-contain"
+          [attr.aria-label]="videoInfo.title"
+        >
+          <source [src]="videoInfo.webm" type="video/webm" />
+          <source [src]="videoInfo.mp4" type="video/mp4" />
+          <track
+            kind="subtitles"
+            [src]="videoInfo.subtitlesEs"
+            srclang="es"
+            label="Español (Letra traducida)"
+            default
+          />
+          <track
+            kind="subtitles"
+            [src]="videoInfo.subtitlesEn"
+            srclang="en"
+            label="English (Original Lyrics)"
+          />
+          Tu navegador no soporta la reproducción de vídeo HTML5. Puedes descargar el vídeo en
+          <a [href]="videoInfo.mp4" class="underline">formato MP4</a> o
+          <a [href]="videoInfo.webm" class="underline">formato WebM</a>.
+        </video>
+      } @else {
+        <div class="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-zinc-950 p-6 text-center text-zinc-400">
+          <p class="font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-amber-300">
+            Cargando reproductor...
+          </p>
+        </div>
+      }
+    </div>
+
+    <div class="mt-5">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">
+        {{ videoInfo.album }}
+      </p>
+      <h3 class="mt-1 font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-zinc-900 dark:text-white">
+        {{ videoInfo.title }}
+      </h3>
+    </div>
+  </div>
+</section>

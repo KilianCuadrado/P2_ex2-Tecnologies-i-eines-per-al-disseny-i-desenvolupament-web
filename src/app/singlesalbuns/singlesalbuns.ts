@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ALBUMS_DATA } from '../data/albums.data';
+import { GalleryComponent } from '../gallery/gallery';
 
 // Datos extraídos de Wikipedia (Arctic Monkeys discography y The Last Shadow Puppets).
 // ukPeak = puesto máximo en la lista oficial del Reino Unido.
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, GalleryComponent],
   selector: 'app-singlesalbuns',
   templateUrl: './singlesalbuns.html',
 })
