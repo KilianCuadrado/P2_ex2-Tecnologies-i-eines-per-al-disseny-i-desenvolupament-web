@@ -191,7 +191,7 @@ Se ha adaptado la Galeria de portadas (`src/app/gallery/gallery.css` y `gallery.
 # Verificació i lliurament
 
 * **Enllaç al repositori GitHub del projecte Angular actualitzat:**  
-  https://github.com/KilianCuadrado/P2_ex2-Tecnologies-i-eines-per-al-disseny-i-desenvolupament-web/P4
+  https://github.com/KilianCuadrado/P2_ex2-Tecnologies-i-eines-per-al-disseny-i-desenvolupament-web/tree/P4
 
 * **Document breu amb les respostes de la investigació:**  
   Incluido en este mismo documento.
