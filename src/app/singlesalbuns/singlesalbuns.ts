@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ALBUMS_DATA } from '../data/albums.data';
 import { GalleryComponent } from '../gallery/gallery';
@@ -13,7 +13,8 @@ import { GalleryComponent } from '../gallery/gallery';
 })
 export class Singlesalbuns {
   filters = ['Todos', 'Arctic Monkeys', 'The Last Shadow Puppets'];
-  activeFilter = 'Todos';
+  activeFilter = signal('Todos');
+  searchQuery = signal('');
 
   albums = ALBUMS_DATA;
 
@@ -91,23 +92,56 @@ export class Singlesalbuns {
     { title: 'Knee Socks', album: 'AM', year: 2013, wasSingle: false, bpiLabel: 'Platino', riaaLabel: 'Platino' },
   ];
 
-  // Listas que se muestran según el filtro elegido
-  filteredAlbums = this.albums;
-  filteredSingles = this.singles;
-  filteredOther = this.otherReleases;
-  nonAlbumSingles = this.singles.filter((single) => single.nonAlbum);
+  // Listas que se muestran según el filtro de banda y la búsqueda (#cerca)
+  filteredAlbums = computed(() => {
+    const band = this.activeFilter();
+    const query = this.searchQuery().trim().toLowerCase();
+    return this.albums.filter((album) => {
+      const matchesBand = band === 'Todos' || album.band === band;
+      const matchesQuery =
+        !query ||
+        album.title.toLowerCase().includes(query) ||
+        album.band.toLowerCase().includes(query) ||
+        String(album.year).includes(query);
+      return matchesBand && matchesQuery;
+    });
+  });
+
+  filteredSingles = computed(() => {
+    const band = this.activeFilter();
+    const query = this.searchQuery().trim().toLowerCase();
+    return this.singles.filter((single) => {
+      const matchesBand = band === 'Todos' || single.band === band;
+      const matchesQuery =
+        !query ||
+        single.title.toLowerCase().includes(query) ||
+        single.album.toLowerCase().includes(query) ||
+        String(single.year).includes(query);
+      return matchesBand && matchesQuery;
+    });
+  });
+
+  nonAlbumSingles = computed(() => this.filteredSingles().filter((single) => single.nonAlbum));
+
+  filteredOther = computed(() => {
+    const band = this.activeFilter();
+    const query = this.searchQuery().trim().toLowerCase();
+    return this.otherReleases.filter((item) => {
+      const matchesBand = band === 'Todos' || item.band === band;
+      const matchesQuery =
+        !query ||
+        item.title.toLowerCase().includes(query) ||
+        item.type.toLowerCase().includes(query);
+      return matchesBand && matchesQuery;
+    });
+  });
 
   setFilter(filter: string) {
-    this.activeFilter = filter;
-    if (filter === 'Todos') {
-      this.filteredAlbums = this.albums;
-      this.filteredSingles = this.singles;
-      this.filteredOther = this.otherReleases;
-    } else {
-      this.filteredAlbums = this.albums.filter((album) => album.band === filter);
-      this.filteredSingles = this.singles.filter((single) => single.band === filter);
-      this.filteredOther = this.otherReleases.filter((item) => item.band === filter);
-    }
+    this.activeFilter.set(filter);
+  }
+
+  setSearch(query: string) {
+    this.searchQuery.set(query);
   }
 
   spotifySearch(title: string, band = 'Arctic Monkeys') {

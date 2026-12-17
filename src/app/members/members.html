@@ -27,7 +27,7 @@
   class="mx-auto max-w-7xl scroll-mt-24 border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8"
   aria-labelledby="am-title"
 >
-  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Formación actual</p>
+  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Formación actual</p>
   <h2 id="am-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">Arctic Monkeys</h2>
   <p class="mt-4 max-w-3xl leading-7 text-zinc-600 dark:text-zinc-400">
     La formación combina cuatro personalidades muy diferentes. Cada miembro aporta una parte esencial del sonido, desde
@@ -58,11 +58,11 @@
 
           <dl class="mt-4 grid grid-cols-1 gap-3 rounded-lg bg-white/60 p-3 text-sm dark:bg-zinc-950/40">
             <div>
-              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Nacimiento</dt>
+              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Nacimiento</dt>
               <dd class="mt-0.5 whitespace-nowrap text-zinc-800 dark:text-zinc-200">{{ member.born }}</dd>
             </div>
             <div>
-              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Origen</dt>
+              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Origen</dt>
               <dd class="mt-0.5 text-zinc-800 dark:text-zinc-200">{{ member.hometown }}</dd>
             </div>
           </dl>
@@ -83,7 +83,7 @@
             <p
               class="border-l-4 border-amber-400 bg-white/60 py-2 pl-3 text-sm italic text-zinc-700 dark:bg-zinc-950/40 dark:text-zinc-300"
             >
-              <span class="not-italic font-bold text-amber-600 dark:text-amber-300">¿Sabías que…?</span>
+              <span class="not-italic font-bold text-amber-700 dark:text-amber-300">¿Sabías que…?</span>
               {{ member.fact }}
             </p>
           </div>
@@ -99,7 +99,7 @@
   class="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 md:px-8"
   aria-labelledby="tlsp-title"
 >
-  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Proyecto paralelo</p>
+  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Proyecto paralelo</p>
   <h2 id="tlsp-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">
     The Last Shadow Puppets
   </h2>
@@ -107,14 +107,14 @@
     Supergrupo formado en 2007 por Alex Turner y Miles Kane, con James Ford a la batería y la producción. Su pop
     orquestal se apoya en los arreglos de cuerda de Owen Pallett. En 2015 se unió el bajista Zach Dawes.
   </p>
-  <p class="mt-3 max-w-3xl text-sm leading-6 text-zinc-500">
-    <span class="font-bold text-amber-600 dark:text-amber-300">¿De dónde viene el nombre?</span>
+  <p class="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+    <span class="font-bold text-amber-700 dark:text-amber-300">¿De dónde viene el nombre?</span>
     Primero eligieron «Shadow Puppets» porque sonaba a girl group de los años 60, la música que escuchaban entonces.
     Como ese nombre ya estaba registrado, añadieron «The Last». También pensaron en «Turner and Kane», pero lo
     descartaron porque sonaba «a película mala de policías».
   </p>
 
-  <h3 class="mt-10 text-xs font-bold uppercase tracking-[0.3em] text-zinc-500">Miembros oficiales</h3>
+  <h3 class="mt-10 text-xs font-bold uppercase tracking-[0.3em] text-zinc-600 dark:text-zinc-400">Miembros oficiales</h3>
   <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
     @for (member of shadowPuppets; track member.name) {
       <article
@@ -135,15 +135,15 @@
         </div>
 
         <div class="flex flex-1 flex-col p-6">
-          <h3 class="font-['Bebas_Neue'] text-3xl uppercase tracking-wider">{{ member.name }}</h3>
+          <h4 class="font-['Bebas_Neue'] text-3xl uppercase tracking-wider">{{ member.name }}</h4>
 
           <dl class="mt-4 grid grid-cols-1 gap-3 rounded-lg bg-white/60 p-3 text-sm dark:bg-zinc-950/40">
             <div>
-              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Nacimiento</dt>
+              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Nacimiento</dt>
               <dd class="mt-0.5 whitespace-nowrap text-zinc-800 dark:text-zinc-200">{{ member.born }}</dd>
             </div>
             <div>
-              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Origen</dt>
+              <dt class="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Origen</dt>
               <dd class="mt-0.5 text-zinc-800 dark:text-zinc-200">{{ member.hometown }}</dd>
             </div>
           </dl>
@@ -164,7 +164,7 @@
             <p
               class="border-l-4 border-amber-400 bg-white/60 py-2 pl-3 text-sm italic text-zinc-700 dark:bg-zinc-950/40 dark:text-zinc-300"
             >
-              <span class="not-italic font-bold text-amber-600 dark:text-amber-300">¿Sabías que…?</span>
+              <span class="not-italic font-bold text-amber-700 dark:text-amber-300">¿Sabías que…?</span>
               {{ member.fact }}
             </p>
           </div>
@@ -207,7 +207,7 @@
           <li class="flex items-start justify-between gap-3 rounded-lg bg-white p-3 dark:bg-zinc-950/50">
             <div>
               <p class="font-semibold text-zinc-900 dark:text-white">{{ musician.name }}</p>
-              <p class="text-xs text-zinc-500">{{ musician.role }}</p>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400">{{ musician.role }}</p>
             </div>
             <span
               class="rounded-full bg-amber-400 px-2 py-0.5 text-[0.65rem] font-bold tracking-widest text-zinc-950"

@@ -9,6 +9,15 @@
       Del garage rock de Sheffield al pop orquestal y la ciencia ficción. Aquí tienes los álbumes de Arctic Monkeys y de
       The Last Shadow Puppets, con todos sus singles, EPs y directos (datos de Wikipedia).
     </p>
+    <div class="mt-6">
+      <button
+        type="button"
+        (click)="cerca.focus()"
+        class="inline-flex items-center rounded-lg bg-amber-400 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-950 transition hover:bg-amber-300"
+      >
+        Ir al buscador
+      </button>
+    </div>
   </div>
 </section>
 
@@ -18,33 +27,62 @@
   class="mx-auto max-w-7xl scroll-mt-24 border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8"
   aria-labelledby="albums-title"
 >
-  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
     <div>
-      <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Estudio</p>
+      <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Estudio</p>
       <h2 id="albums-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">Álbumes</h2>
     </div>
 
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar álbumes por banda">
-      @for (filter of filters; track filter) {
-        <button
-          type="button"
-          (click)="setFilter(filter)"
-          [attr.aria-pressed]="activeFilter === filter"
-          class="rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] transition"
-          [class]="
-            activeFilter === filter
-              ? 'border-amber-400 bg-amber-400 text-zinc-950'
-              : 'border-zinc-300 text-zinc-700 hover:border-amber-400 hover:text-amber-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-amber-300'
-          "
-        >
-          {{ filter }}
-        </button>
-      }
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+      <div class="w-full sm:w-72">
+        <label for="cerca" class="mb-1.5 block text-xs font-bold uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400">
+          Buscar álbum o single
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="cerca"
+            #cerca
+            type="search"
+            [value]="searchQuery()"
+            (input)="setSearch(cerca.value)"
+            placeholder="Ej. AM, Humbug, 2013..."
+            class="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 transition focus:border-amber-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          />
+          @if (searchQuery()) {
+            <button
+              type="button"
+              (click)="cerca.value = ''; setSearch(''); cerca.focus()"
+              aria-label="Limpiar búsqueda"
+              class="shrink-0 rounded-lg border border-zinc-300 px-3 py-2 text-xs font-bold uppercase tracking-wider text-zinc-700 transition hover:border-amber-600 hover:text-amber-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-amber-300"
+            >
+              Limpiar
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar álbumes por banda">
+        @for (filter of filters; track filter) {
+          <button
+            type="button"
+            (click)="setFilter(filter)"
+            [attr.aria-pressed]="activeFilter() === filter"
+            class="rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] transition"
+            [class]="
+              activeFilter() === filter
+                ? 'border-amber-400 bg-amber-400 text-zinc-950'
+                : 'border-zinc-300 text-zinc-700 hover:border-amber-600 hover:text-amber-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-amber-300'
+            "
+          >
+            {{ filter }}
+          </button>
+        }
+      </div>
     </div>
   </div>
 
   <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-    @for (album of filteredAlbums; track album.title) {
+    @for (album of filteredAlbums(); track album.title) {
       <article
         class="group flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
       >
@@ -66,28 +104,28 @@
         </div>
 
         <div class="flex flex-1 flex-col p-6">
-          <p class="text-sm font-bold text-amber-600 dark:text-amber-300">{{ album.year }} · {{ album.band }}</p>
+          <p class="text-sm font-bold text-amber-700 dark:text-amber-300">{{ album.year }} · {{ album.band }}</p>
           <h3 class="mt-2 text-xl font-bold text-zinc-900 dark:text-white">{{ album.title }}</h3>
-          <p class="mt-1 text-xs uppercase tracking-[0.15em] text-zinc-500">Producción: {{ album.producer }}</p>
+          <p class="mt-1 text-xs uppercase tracking-[0.15em] text-zinc-600 dark:text-zinc-400">Producción: {{ album.producer }}</p>
           <p class="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ album.description }}</p>
 
           <dl class="mt-4 grid grid-cols-2 gap-3 rounded-lg bg-zinc-100 p-3 text-sm dark:bg-zinc-950/50">
             <div class="col-span-2">
-              <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Lanzamiento</dt>
+              <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Lanzamiento</dt>
               <dd class="text-zinc-800 dark:text-zinc-200">{{ album.released }}</dd>
             </div>
             <div>
-              <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Lista UK</dt>
+              <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Lista UK</dt>
               <dd class="text-zinc-800 dark:text-zinc-200">N.º {{ album.ukPeak }}</dd>
             </div>
             @if (album.ukSales) {
               <div>
-                <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Ventas UK</dt>
+                <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Ventas UK</dt>
                 <dd class="text-zinc-800 dark:text-zinc-200">{{ album.ukSales }}</dd>
               </div>
             }
             <div class="col-span-2">
-              <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Certificación</dt>
+              <dt class="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">Certificación</dt>
               <dd class="text-zinc-800 dark:text-zinc-200">{{ album.certification }}</dd>
             </div>
           </dl>
@@ -114,13 +152,17 @@
               [href]="album.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex rounded-md border border-zinc-300 px-4 py-2 text-sm font-bold text-zinc-800 transition hover:border-amber-400 hover:text-amber-600 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-amber-300"
+              class="inline-flex rounded-md border border-zinc-300 px-4 py-2 text-sm font-bold text-zinc-800 transition hover:border-amber-600 hover:text-amber-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-amber-300"
             >
               Spotify
             </a>
           </div>
         </div>
       </article>
+    } @empty {
+      <p class="col-span-full rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+        No se han encontrado álbumes que coincidan con «{{ searchQuery() }}».
+      </p>
     }
   </div>
 </section>
@@ -136,51 +178,53 @@
 >
   <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
     <div>
-      <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Lanzamientos</p>
+      <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Lanzamientos</p>
       <h2 id="singles-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">
         Singles oficiales
       </h2>
     </div>
-    <p class="text-sm text-zinc-500">
-      {{ filteredSingles.length }} singles · Filtro: <span class="font-bold">{{ activeFilter }}</span>
+    <p class="text-sm text-zinc-600 dark:text-zinc-400">
+      {{ filteredSingles().length }} singles · Filtro: <span class="font-bold">{{ activeFilter() }}</span>
     </p>
   </div>
 
   <!-- Singles que no pertenecen a ningún álbum de estudio -->
-  <div class="mt-8 rounded-xl border border-amber-400/60 bg-amber-50 p-6 dark:bg-amber-400/5">
-    <h3 class="font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-zinc-900 dark:text-white">
-      Singles fuera de álbum
-    </h3>
-    <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-      Canciones publicadas como single oficial que no forman parte de ningún álbum de estudio (sencillos sueltos, EPs y recopilatorios).
-    </p>
-    <ul class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-      @for (single of nonAlbumSingles; track single.title) {
-        <li>
-          <a
-            [href]="spotifySearch(single.title, single.band)"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex h-full flex-col rounded-lg bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg dark:bg-zinc-900"
-          >
-            <span class="font-['Bebas_Neue'] text-2xl leading-none text-amber-500 dark:text-amber-300">
-              {{ single.year }}
-            </span>
-            <span
-              class="mt-1 font-bold text-zinc-900 transition group-hover:text-amber-600 dark:text-white dark:group-hover:text-amber-300"
+  @if (nonAlbumSingles().length > 0) {
+    <div class="mt-8 rounded-xl border border-amber-400/60 bg-amber-50 p-6 dark:bg-amber-400/5">
+      <h3 class="font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-zinc-900 dark:text-white">
+        Singles fuera de álbum
+      </h3>
+      <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+        Canciones publicadas como single oficial que no forman parte de ningún álbum de estudio (sencillos sueltos, EPs y recopilatorios).
+      </p>
+      <ul class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+        @for (single of nonAlbumSingles(); track single.title) {
+          <li>
+            <a
+              [href]="spotifySearch(single.title, single.band)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex h-full flex-col rounded-lg bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg dark:bg-zinc-900"
             >
-              {{ single.title }}
-            </span>
-            <span class="mt-1 text-xs text-zinc-500">{{ single.album }}</span>
-          </a>
-        </li>
-      }
-    </ul>
-  </div>
+              <span class="font-['Bebas_Neue'] text-2xl leading-none text-amber-700 dark:text-amber-300">
+                {{ single.year }}
+              </span>
+              <span
+                class="mt-1 font-bold text-zinc-900 transition group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300"
+              >
+                {{ single.title }}
+              </span>
+              <span class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{{ single.album }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  }
 
-  <h3 class="mt-10 text-xs font-bold uppercase tracking-[0.3em] text-zinc-500">Todos los singles por orden cronológico</h3>
+  <h3 class="mt-10 text-xs font-bold uppercase tracking-[0.3em] text-zinc-600 dark:text-zinc-400">Todos los singles por orden cronológico</h3>
   <ol class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-    @for (single of filteredSingles; track single.title) {
+    @for (single of filteredSingles(); track single.title) {
       <li>
         <a
           [href]="spotifySearch(single.title, single.band)"
@@ -188,15 +232,15 @@
           rel="noopener noreferrer"
           class="group flex h-full items-center gap-4 rounded-lg border border-zinc-200 bg-zinc-100 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
         >
-          <span class="font-['Bebas_Neue'] text-3xl leading-none text-amber-500 dark:text-amber-300">
+          <span class="font-['Bebas_Neue'] text-3xl leading-none text-amber-700 dark:text-amber-300">
             {{ single.year }}
           </span>
           <div class="min-w-0">
-            <h3
-              class="font-bold text-zinc-900 transition group-hover:text-amber-600 dark:text-white dark:group-hover:text-amber-300"
+            <h4
+              class="font-bold text-zinc-900 transition group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300"
             >
               {{ single.title }}
-            </h3>
+            </h4>
             @if (single.nonAlbum) {
               <span
                 class="mt-1 inline-block rounded-full bg-amber-400 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-widest text-zinc-950"
@@ -204,7 +248,7 @@
                 Fuera de álbum
               </span>
             }
-            <p class="truncate text-xs text-zinc-500">
+            <p class="truncate text-xs text-zinc-600 dark:text-zinc-400">
               {{ single.album }} · {{ single.band === 'Arctic Monkeys' ? 'AM' : 'TLSP' }}
             </p>
             <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
@@ -216,11 +260,15 @@
           </div>
         </a>
       </li>
+    } @empty {
+      <li class="col-span-full rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">
+        No se han encontrado singles para «{{ searchQuery() }}».
+      </li>
     }
   </ol>
 
   <!-- Singles promocionales -->
-  @if (activeFilter !== 'The Last Shadow Puppets') {
+  @if (activeFilter() !== 'The Last Shadow Puppets') {
     <h3 class="mt-12 font-['Bebas_Neue'] text-2xl uppercase tracking-wider">Singles promocionales</h3>
     <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
       Canciones de Arctic Monkeys distribuidas a radios o en formato digital para promocionar un disco, pero que no
@@ -231,10 +279,10 @@
         <li
           class="flex h-full items-center gap-4 rounded-lg border border-dashed border-zinc-300 p-4 dark:border-zinc-700"
         >
-          <span class="font-['Bebas_Neue'] text-2xl leading-none text-zinc-400">{{ promo.year }}</span>
+          <span class="font-['Bebas_Neue'] text-2xl leading-none text-zinc-600 dark:text-zinc-400">{{ promo.year }}</span>
           <div class="min-w-0">
             <p class="font-semibold text-zinc-900 dark:text-white">{{ promo.title }}</p>
-            <p class="truncate text-xs text-zinc-500">{{ promo.album }}</p>
+            <p class="truncate text-xs text-zinc-600 dark:text-zinc-400">{{ promo.album }}</p>
           </div>
         </li>
       }
@@ -248,13 +296,13 @@
   class="mx-auto max-w-7xl scroll-mt-24 border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8"
   aria-labelledby="other-title"
 >
-  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Más lanzamientos</p>
+  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Más lanzamientos</p>
   <h2 id="other-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">
     EPs, directos y maquetas
   </h2>
 
   <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-    @for (item of filteredOther; track item.title + item.type) {
+    @for (item of filteredOther(); track item.title + item.type) {
       <article
         class="flex flex-col rounded-xl border border-zinc-200 bg-zinc-100 p-5 shadow transition hover:-translate-y-1 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
       >
@@ -265,17 +313,17 @@
               ? 'bg-amber-400 text-zinc-950'
               : item.type === 'Directo'
                 ? 'bg-zinc-950 text-amber-300 dark:bg-white dark:text-zinc-950'
-                : 'border border-zinc-400 text-zinc-600 dark:text-zinc-300'
+                : 'border border-zinc-400 text-zinc-700 dark:text-zinc-300'
           "
         >
           {{ item.type }}
         </span>
         <h3 class="mt-3 font-bold text-zinc-900 dark:text-white">{{ item.title }}</h3>
-        <p class="text-xs uppercase tracking-[0.15em] text-zinc-500">{{ item.band }}</p>
+        <p class="text-xs uppercase tracking-[0.15em] text-zinc-600 dark:text-zinc-400">{{ item.band }}</p>
         <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">{{ item.released }}</p>
         <p class="text-sm text-zinc-600 dark:text-zinc-400">Sello: {{ item.label }}</p>
         @if (item.certification) {
-          <p class="mt-auto pt-3 text-sm font-semibold text-amber-600 dark:text-amber-300">{{ item.certification }}</p>
+          <p class="mt-auto pt-3 text-sm font-semibold text-amber-700 dark:text-amber-300">{{ item.certification }}</p>
         }
       </article>
     }
@@ -284,7 +332,7 @@
 
 <!-- Canciones más escuchadas -->
 <section id="top-songs" class="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 md:px-8" aria-labelledby="top-title">
-  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Certificaciones</p>
+  <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Certificaciones</p>
   <h2 id="top-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">
     Canciones más escuchadas
   </h2>
@@ -312,19 +360,19 @@
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <h3
-                class="text-lg font-bold text-zinc-900 transition group-hover:text-amber-600 dark:text-white dark:group-hover:text-amber-300"
+                class="text-lg font-bold text-zinc-900 transition group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300"
               >
                 {{ song.title }}
               </h3>
               @if (!song.wasSingle) {
                 <span
-                  class="rounded-full border border-zinc-300 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-widest text-zinc-500 dark:border-zinc-700"
+                  class="rounded-full border border-zinc-300 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-widest text-zinc-600 dark:border-zinc-700 dark:text-zinc-300"
                 >
                   No fue single
                 </span>
               }
             </div>
-            <p class="mt-1 text-xs uppercase tracking-[0.15em] text-zinc-500">{{ song.year }} · {{ song.album }}</p>
+            <p class="mt-1 text-xs uppercase tracking-[0.15em] text-zinc-600 dark:text-zinc-400">{{ song.year }} · {{ song.album }}</p>
             <div class="mt-3 flex flex-wrap gap-2 text-xs">
               <span class="rounded-md bg-zinc-100 px-2 py-1 dark:bg-zinc-800">
                 <span class="font-bold">BPI:</span> {{ song.bpiLabel }}
@@ -338,5 +386,5 @@
       </li>
     }
   </ol>
-  <p class="mt-6 text-xs text-zinc-500">Fuente: Wikipedia, «Arctic Monkeys discography».</p>
+  <p class="mt-6 text-xs text-zinc-600 dark:text-zinc-400">Fuente: Wikipedia, «Arctic Monkeys discography».</p>
 </section>

@@ -1,0 +1,47 @@
+/* Diseño responsive de la galería con 2 breakpoints explícitos (Tasca 3) */
+.gallery-title {
+  font-size: 3rem;
+  line-height: 1.05;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.gallery-caption {
+  padding: 1rem;
+}
+
+/* Breakpoint 1 · Tablet (se aplica en 768 px) */
+@media (max-width: 900px) {
+  .gallery-title {
+    font-size: 2.4rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .gallery-caption {
+    padding: 0.85rem;
+  }
+}
+
+/* Breakpoint 2 · Móvil (se aplica en 375 px) */
+@media (max-width: 600px) {
+  .gallery-title {
+    font-size: 2rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .gallery-caption {
+    padding: 0.75rem;
+  }
+}

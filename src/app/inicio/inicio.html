@@ -12,7 +12,7 @@
       />
     </a>
     <div class="mx-auto max-w-6xl border-b border-zinc-200 px-4 py-12 dark:border-zinc-800 md:px-8 md:py-16">
-      <p class="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-amber-600 dark:text-amber-300">Sheffield · Reino Unido</p>
+      <p class="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-amber-700 dark:text-amber-300">Sheffield · Reino Unido</p>
       <h1 id="hero-title" class="font-['Bebas_Neue'] text-5xl uppercase tracking-[0.12em] md:text-7xl">Arctic Monkeys</h1>
       <p class="mt-6 max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-300">
         Arctic Monkeys es una banda británica de rock formada en Sheffield en 2002.
@@ -30,7 +30,7 @@
           href="https://store-eu.arcticmonkeys.com/"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center rounded-lg border border-zinc-300 px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] text-zinc-900 transition hover:border-amber-400 hover:text-amber-600 dark:border-zinc-700 dark:text-zinc-100 dark:hover:text-amber-300"
+          class="inline-flex items-center rounded-lg border border-zinc-300 px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] text-zinc-900 transition hover:border-amber-400 hover:text-amber-700 dark:border-zinc-700 dark:text-zinc-100 dark:hover:text-amber-300"
         >
           Tienda oficial
         </a>
@@ -39,7 +39,7 @@
   </section>
 
   <section id="members" class="scroll-mt-24 mx-auto max-w-6xl border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8" aria-labelledby="members-title">
-    <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">La banda</p>
+    <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">La banda</p>
     <h2 id="members-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">Miembros</h2>
     <p class="mt-4 max-w-3xl leading-7 text-zinc-600 dark:text-zinc-400">
       La formación combina cuatro personalidades muy diferentes. Cada miembro aporta una parte esencial del sonido, desde las letras y las guitarras hasta la batería y el bajo.
@@ -50,7 +50,7 @@
           <img [src]="member.image" [alt]="'Foto de ' + member.name" loading="lazy" class="h-56 w-full object-cover" />
           <div class="p-6">
             <h3 class="font-['Bebas_Neue'] text-2xl uppercase tracking-wider">{{ member.name }}</h3>
-            <p class="mt-2 font-semibold text-amber-600 dark:text-amber-300">{{ member.role }}</p>
+            <p class="mt-2 font-semibold text-amber-700 dark:text-amber-300">{{ member.role }}</p>
             <p class="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{{ member.description }}</p>
           </div>
         </article>
@@ -60,7 +60,7 @@
 
   <section id="albums" class="scroll-mt-24 mx-auto max-w-6xl border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8" aria-labelledby="albums-title">
     <div class="mb-8">
-      <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Discografía</p>
+      <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Discografía</p>
       <h2 id="albums-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">Álbumes y singles</h2>
     </div>
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -75,12 +75,12 @@
               class="aspect-square w-full object-cover transition group-hover:scale-105"
             />
             <div class="flex flex-1 flex-col p-5">
-                <p class="text-sm font-bold text-amber-600 dark:text-amber-300">{{ album.year }} · {{ album.band }}</p>
+                <p class="text-sm font-bold text-amber-700 dark:text-amber-300">{{ album.year }} · {{ album.band }}</p>
                 <h3 class="mt-2 text-xl font-bold text-zinc-900 dark:text-white">{{ album.title }}</h3>
                 <p class="mt-3 text-zinc-600 dark:text-zinc-400">{{ album.description }}</p>
                 <div class="mt-auto flex flex-wrap gap-3 pt-5">
                   <a [routerLink]="['/singlesalbuns', album.title]" class="inline-flex rounded-md bg-amber-400 px-4 py-2 text-sm font-bold text-zinc-950 transition hover:bg-amber-300">Ver álbum</a>
-                  <a [href]="album.link" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-md border border-zinc-300 px-4 py-2 text-sm font-bold text-zinc-800 transition hover:border-amber-400 hover:text-amber-600 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-amber-300">Spotify</a>
+                  <a [href]="album.link" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-md border border-zinc-300 px-4 py-2 text-sm font-bold text-zinc-800 transition hover:border-amber-400 hover:text-amber-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:text-amber-300">Spotify</a>
                 </div>
             </div>
         </article>
@@ -93,7 +93,7 @@
   <app-video-player></app-video-player>
 
   <section id="history" class="scroll-mt-24 mx-auto max-w-6xl border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8" aria-labelledby="history-title">
-    <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-600 dark:text-amber-300">Desde 2002</p>
+    <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">Desde 2002</p>
     <h2 id="history-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">Historia</h2>
     <p class="mt-4 max-w-3xl leading-7 text-zinc-600 dark:text-zinc-400">
       La historia de Arctic Monkeys es la de una banda que ha sabido cambiar con cada álbum sin perder su personalidad. Sus diferentes etapas reflejan tanto su crecimiento como músicos como su interés por explorar nuevos estilos.
@@ -101,7 +101,7 @@
     <ol class="mt-8 space-y-6 border-l border-amber-400 pl-6">
       @for (event of history; track event.year) {
         <li>
-          <p class="font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">{{ event.year }}</p>
+          <p class="font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">{{ event.year }}</p>
           <p class="mt-1 text-zinc-600 dark:text-zinc-300">{{ event.text }}</p>
         </li>
       }
@@ -121,26 +121,64 @@
       <form [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate class="mt-6 grid max-w-2xl gap-5">
         <div>
           <label for="nom" class="mb-1 block text-sm font-semibold">Nombre</label>
-          <input id="nom" formControlName="nom" type="text" autocomplete="name" placeholder="Tu nombre" [class.border-red-500]="showError('nom')" class="w-full rounded-lg border border-zinc-300 bg-white p-3 outline-none transition focus:border-amber-400 invalid:border-red-500 dark:border-zinc-700 dark:bg-zinc-950" />
-          @if (showError('nom')) { <p class="mt-1 text-sm text-red-600 dark:text-red-400">Escribe tu nombre.</p> }
+          <input
+            id="nom"
+            formControlName="nom"
+            type="text"
+            autocomplete="name"
+            placeholder="Tu nombre"
+            [attr.aria-invalid]="showError('nom')"
+            [attr.aria-describedby]="showError('nom') ? 'nom-error' : null"
+            [class.border-red-500]="showError('nom')"
+            class="w-full rounded-lg border border-zinc-300 bg-white p-3 transition focus:border-amber-600 dark:border-zinc-700 dark:bg-zinc-950"
+          />
+          @if (showError('nom')) { <p id="nom-error" role="alert" class="mt-1 text-sm text-red-700 dark:text-red-400">Escribe tu nombre.</p> }
         </div>
         <div>
           <label for="email" class="mb-1 block text-sm font-semibold">Email</label>
-          <input id="email" formControlName="email" type="email" autocomplete="email" placeholder="tu@email.com" [class.border-red-500]="showError('email')" class="w-full rounded-lg border border-zinc-300 bg-white p-3 outline-none transition focus:border-amber-400 invalid:border-red-500 dark:border-zinc-700 dark:bg-zinc-950" />
-          @if (showError('email')) { <p class="mt-1 text-sm text-red-600 dark:text-red-400">Escribe un email válido.</p> }
+          <input
+            id="email"
+            formControlName="email"
+            type="email"
+            autocomplete="email"
+            placeholder="tu@email.com"
+            [attr.aria-invalid]="showError('email')"
+            [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+            [class.border-red-500]="showError('email')"
+            class="w-full rounded-lg border border-zinc-300 bg-white p-3 transition focus:border-amber-600 dark:border-zinc-700 dark:bg-zinc-950"
+          />
+          @if (showError('email')) { <p id="email-error" role="alert" class="mt-1 text-sm text-red-700 dark:text-red-400">Escribe un email válido.</p> }
         </div>
         <div>
           <label for="assumpte" class="mb-1 block text-sm font-semibold">Asunto</label>
-          <input id="assumpte" formControlName="assumpte" type="text" placeholder="Motivo del mensaje" [class.border-red-500]="showError('assumpte')" class="w-full rounded-lg border border-zinc-300 bg-white p-3 outline-none transition focus:border-amber-400 invalid:border-red-500 dark:border-zinc-700 dark:bg-zinc-950" />
-          @if (showError('assumpte')) { <p class="mt-1 text-sm text-red-600 dark:text-red-400">Escribe un asunto.</p> }
+          <input
+            id="assumpte"
+            formControlName="assumpte"
+            type="text"
+            placeholder="Motivo del mensaje"
+            [attr.aria-invalid]="showError('assumpte')"
+            [attr.aria-describedby]="showError('assumpte') ? 'assumpte-error' : null"
+            [class.border-red-500]="showError('assumpte')"
+            class="w-full rounded-lg border border-zinc-300 bg-white p-3 transition focus:border-amber-600 dark:border-zinc-700 dark:bg-zinc-950"
+          />
+          @if (showError('assumpte')) { <p id="assumpte-error" role="alert" class="mt-1 text-sm text-red-700 dark:text-red-400">Escribe un asunto.</p> }
         </div>
         <div>
           <label for="missatge" class="mb-1 block text-sm font-semibold">Mensaje</label>
-          <textarea id="missatge" formControlName="missatge" rows="4" placeholder="Tu mensaje" [class.border-red-500]="showError('missatge')" class="w-full rounded-lg border border-zinc-300 bg-white p-3 outline-none transition focus:border-amber-400 invalid:border-red-500 dark:border-zinc-700 dark:bg-zinc-950"></textarea>
-          @if (showError('missatge')) { <p class="mt-1 text-sm text-red-600 dark:text-red-400">Escribe al menos 10 caracteres.</p> }
+          <textarea
+            id="missatge"
+            formControlName="missatge"
+            rows="4"
+            placeholder="Tu mensaje"
+            [attr.aria-invalid]="showError('missatge')"
+            [attr.aria-describedby]="showError('missatge') ? 'missatge-error' : null"
+            [class.border-red-500]="showError('missatge')"
+            class="w-full rounded-lg border border-zinc-300 bg-white p-3 transition focus:border-amber-600 dark:border-zinc-700 dark:bg-zinc-950"
+          ></textarea>
+          @if (showError('missatge')) { <p id="missatge-error" role="alert" class="mt-1 text-sm text-red-700 dark:text-red-400">Escribe al menos 10 caracteres.</p> }
         </div>
         <button type="submit" class="inline-flex w-fit rounded-lg bg-amber-400 px-5 py-3 text-sm font-bold uppercase tracking-[0.2em] text-zinc-950 transition hover:bg-amber-300">Enviar</button>
-        @if (successMessage) { <p class="text-green-600 dark:text-green-400">Mensaje válido. Gracias por contactar.</p> }
+        @if (successMessage) { <p role="status" aria-live="polite" class="font-semibold text-green-700 dark:text-green-400">Mensaje válido. Gracias por contactar.</p> }
       </form>
     </div>
   </section>

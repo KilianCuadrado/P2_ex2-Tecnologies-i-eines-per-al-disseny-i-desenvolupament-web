@@ -70,6 +70,7 @@ export class Inicio {
       return;
     }
     this.successMessage = true;
+    this.submitted = false;
     this.contactForm.reset();
   }
 

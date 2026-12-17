@@ -6,6 +6,7 @@ import { ALBUMS_DATA, AlbumData } from '../data/albums.data';
   imports: [RouterLink],
   selector: 'app-gallery',
   templateUrl: './gallery.html',
+  styleUrl: './gallery.css',
 })
 export class GalleryComponent {
   albums = ALBUMS_DATA;

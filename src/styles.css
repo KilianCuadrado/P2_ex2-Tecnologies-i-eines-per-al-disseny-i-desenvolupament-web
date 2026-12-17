@@ -1,3 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Foco visible accesible para navegación con teclado (WCAG AA) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}
+
+.dark button:focus-visible,
+.dark a:focus-visible,
+.dark input:focus-visible,
+.dark textarea:focus-visible,
+.dark select:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 3px;
+}
