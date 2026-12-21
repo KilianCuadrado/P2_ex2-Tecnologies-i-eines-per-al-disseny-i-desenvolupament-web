@@ -1,5 +1,5 @@
 <section
-  #videoContainer
+  #videoBox
   id="video-player"
   class="mx-auto max-w-6xl scroll-mt-24 border-b border-zinc-200 px-4 py-14 dark:border-zinc-800 md:px-8"
   aria-labelledby="video-player-title"
@@ -7,7 +7,7 @@
   <div class="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
     <div>
       <p class="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-amber-700 dark:text-amber-300">
-        En directo
+        En directo · Vídeo interactivo
       </p>
       <h2 id="video-player-title" class="font-['Bebas_Neue'] text-4xl uppercase tracking-[0.12em] md:text-5xl">
         Concierto destacado
@@ -15,51 +15,326 @@
     </div>
   </div>
 
-  <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-6 shadow-xl dark:border-zinc-800 dark:bg-zinc-900">
-    <div class="overflow-hidden rounded-xl border border-zinc-300 bg-zinc-950 shadow-lg dark:border-zinc-800">
-      @if (isIntersecting()) {
-        <video
-          controls
-          preload="none"
-          [poster]="videoInfo.poster"
-          class="aspect-video w-full bg-zinc-950 object-contain"
-          [attr.aria-label]="videoInfo.title"
-        >
-          <source [src]="videoInfo.webm" type="video/webm" />
-          <source [src]="videoInfo.mp4" type="video/mp4" />
-          <track
-            kind="subtitles"
-            [src]="videoInfo.subtitlesEs"
-            srclang="es"
-            label="Español (Letra traducida)"
-            default
-          />
-          <track
-            kind="subtitles"
-            [src]="videoInfo.subtitlesEn"
-            srclang="en"
-            label="English (Original Lyrics)"
-          />
-          Tu navegador no soporta la reproducción de vídeo HTML5. Puedes descargar el vídeo en
-          <a [href]="videoInfo.mp4" class="underline">formato MP4</a> o
-          <a [href]="videoInfo.webm" class="underline">formato WebM</a>.
-        </video>
-      } @else {
-        <div class="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-zinc-950 p-6 text-center text-zinc-400">
-          <p class="font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-amber-300">
-            Cargando reproductor...
-          </p>
-        </div>
-      }
-    </div>
+  <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 p-4 shadow-xl dark:border-zinc-800 dark:bg-zinc-900 sm:p-6">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Vídeo y controles personalizados -->
+      <div class="lg:col-span-8">
+        <div class="relative overflow-hidden rounded-xl border border-zinc-300 bg-zinc-950 shadow-lg dark:border-zinc-800">
+          @if (isVisible()) {
+            <video
+              #videoEl
+              preload="none"
+              playsinline
+              [poster]="videoInfo.poster"
+              class="aspect-video w-full bg-zinc-950 object-contain"
+              [attr.aria-label]="videoInfo.title"
+              (click)="togglePlay()"
+              (loadedmetadata)="onMeta()"
+              (timeupdate)="onTime()"
+              (play)="isPlaying.set(!showQuiz())"
+              (pause)="isPlaying.set(false)"
+              (ended)="isPlaying.set(false)"
+              (error)="onError()"
+            >
+              <source [src]="videoInfo.webm" type="video/webm" />
+              <source [src]="videoInfo.mp4" type="video/mp4" (error)="onError()" />
+              <track
+                kind="subtitles"
+                [src]="videoInfo.subtitlesEs"
+                srclang="es"
+                label="Español (Letra traducida)"
+                default
+              />
+              <track
+                kind="subtitles"
+                [src]="videoInfo.subtitlesEn"
+                srclang="en"
+                label="English (Original Lyrics)"
+              />
+              Tu navegador no soporta la reproducción de vídeo HTML5. Puedes descargar el vídeo en
+              <a [href]="videoInfo.mp4" class="underline">formato MP4</a> o
+              <a [href]="videoInfo.webm" class="underline">formato WebM</a>.
+            </video>
+          } @else {
+            <div class="flex aspect-video w-full flex-col items-center justify-center gap-3 bg-zinc-950 p-6 text-center text-zinc-400">
+              <p class="font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-amber-300">
+                Cargando reproductor...
+              </p>
+            </div>
+          }
 
-    <div class="mt-5">
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
-        {{ videoInfo.album }}
-      </p>
-      <h3 class="mt-1 font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-zinc-900 dark:text-white">
-        {{ videoInfo.title }}
-      </h3>
+          <!-- Información complementaria sincronizada -->
+          @if (datoActivo(); as info) {
+            @if (!showQuiz() && !videoError()) {
+              <aside
+                aria-live="polite"
+                aria-label="Información del vídeo"
+                class="pointer-events-none absolute inset-x-3 top-3 z-10 rounded-xl border border-amber-400/50 bg-zinc-950/90 p-3.5 text-white shadow-lg sm:max-w-md"
+              >
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-300">
+                  {{ info.titulo }} · {{ formatTime(info.start) }}
+                </p>
+                <p class="mt-1 text-xs leading-5 text-zinc-200">{{ info.texto }}</p>
+              </aside>
+            }
+          }
+
+          <!-- Pregunta interactiva con pausa obligatoria -->
+          @if (showQuiz()) {
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="quiz-titulo"
+              class="absolute inset-0 z-20 flex items-center justify-center bg-zinc-950/95 p-4"
+            >
+              <div class="w-full max-w-md rounded-2xl border border-amber-400/40 bg-zinc-900 p-5 text-white shadow-2xl">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+                  Pregunta interactiva · {{ formatTime(quiz.time) }}
+                </p>
+                <h3 id="quiz-titulo" class="mt-2 font-['Bebas_Neue'] text-2xl uppercase tracking-wider">
+                  {{ quiz.pregunta }}
+                </h3>
+                <p class="mt-1 text-xs text-zinc-300">
+                  Responde antes de continuar con el vídeo.
+                </p>
+
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  @for (op of quiz.opciones; track op; let i = $index) {
+                    <button
+                      type="button"
+                      [disabled]="quizDone()"
+                      (click)="responder(i)"
+                      class="rounded-lg border px-3 py-2 text-sm font-bold transition"
+                      [class]="
+                        quizDone() && i === quiz.correcta
+                          ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
+                          : quizDone() && respuesta() === i
+                            ? 'border-red-400 bg-red-500/20 text-red-200'
+                            : 'border-zinc-700 bg-zinc-950 text-zinc-100 hover:border-amber-400'
+                      "
+                    >
+                      {{ op }}
+                    </button>
+                  }
+                </div>
+
+                @if (quizDone()) {
+                  <div role="status" aria-live="polite" class="mt-4 rounded-lg border border-zinc-700 bg-zinc-950 p-3 text-xs">
+                    <p class="font-bold text-amber-300">
+                      {{ respuesta() === quiz.correcta ? '¡Correcto!' : 'No era esa opción.' }}
+                    </p>
+                    <p class="mt-1 text-zinc-200">{{ quiz.info }}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    (click)="seguirVideo()"
+                    class="mt-4 w-full rounded-lg bg-amber-400 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-950 transition hover:bg-amber-300"
+                  >
+                    Continuar reproducción
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Mensaje de error de carga -->
+          @if (videoError()) {
+            <div
+              role="alert"
+              class="absolute inset-0 z-30 flex flex-col items-center justify-center gap-3 bg-zinc-950/95 p-6 text-center text-white"
+            >
+              <p class="text-xs font-bold uppercase tracking-widest text-red-400">Error de carga</p>
+              <p class="max-w-md text-sm text-zinc-200">{{ videoError() }}</p>
+              <button
+                type="button"
+                (click)="retry()"
+                class="rounded-lg bg-amber-400 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-950 transition hover:bg-amber-300"
+              >
+                Reintentar
+              </button>
+            </div>
+          }
+        </div>
+
+        <!-- Barra de controles propios -->
+        <div
+          class="mt-4 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950"
+          role="region"
+          aria-label="Controles del vídeo"
+        >
+          <div class="mb-3">
+            <div class="mb-1 flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
+              <label for="video-progreso" class="font-semibold">Progreso</label>
+              <span class="font-mono text-zinc-900 dark:text-zinc-100">
+                {{ formatTime(tiempo()) }} / {{ formatTime(duracion()) }}
+              </span>
+            </div>
+            <input
+              id="video-progreso"
+              type="range"
+              min="0"
+              [max]="duracion() || 263"
+              step="0.5"
+              [value]="tiempo()"
+              [disabled]="showQuiz() || !!videoError()"
+              (input)="onSeek($event)"
+              aria-label="Progreso de reproducción"
+              class="h-2 w-full cursor-pointer accent-amber-500 disabled:opacity-50"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                (click)="togglePlay()"
+                [disabled]="showQuiz() || !!videoError()"
+                [attr.aria-pressed]="isPlaying()"
+                class="rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-zinc-950 transition hover:bg-amber-300 disabled:opacity-40"
+              >
+                {{ isPlaying() ? 'Pausar' : 'Reproducir' }}
+              </button>
+
+              <button
+                type="button"
+                (click)="restart()"
+                [disabled]="!!videoError()"
+                class="rounded-lg border border-zinc-300 px-3 py-2 text-xs font-bold uppercase tracking-wider text-zinc-800 transition hover:border-amber-600 dark:border-zinc-700 dark:text-zinc-200"
+              >
+                Reiniciar
+              </button>
+
+              <button
+                type="button"
+                (click)="toggleMute()"
+                [attr.aria-pressed]="isMuted() || volume() === 0"
+                class="rounded-lg border border-zinc-300 px-3 py-2 text-xs font-bold uppercase tracking-wider text-zinc-800 transition hover:border-amber-600 dark:border-zinc-700 dark:text-zinc-200"
+              >
+                {{ isMuted() || volume() === 0 ? 'Activar' : 'Silenciar' }}
+              </button>
+
+              <label for="video-volumen" class="sr-only">Volumen</label>
+              <input
+                id="video-volumen"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                [value]="isMuted() ? 0 : volume()"
+                (input)="setVolume($event)"
+                aria-label="Volumen del vídeo"
+                class="h-2 w-20 cursor-pointer accent-amber-500"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="video-velocidad" class="sr-only">Velocidad de reproducción</label>
+              <select
+                id="video-velocidad"
+                [value]="speed()"
+                (change)="setSpeed($event)"
+                aria-label="Velocidad de reproducción"
+                class="rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 py-1.5 text-xs font-bold text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              >
+                @for (s of speeds; track s) {
+                  <option [value]="s">{{ s }}x</option>
+                }
+              </select>
+
+              <button
+                type="button"
+                (click)="toggleSubs()"
+                [attr.aria-pressed]="subsOn()"
+                class="rounded-lg border px-3 py-1.5 text-xs font-bold uppercase transition"
+                [class]="
+                  subsOn()
+                    ? 'border-amber-600 bg-amber-400/20 text-amber-700 dark:text-amber-300'
+                    : 'border-zinc-300 text-zinc-700 dark:border-zinc-700 dark:text-zinc-300'
+                "
+              >
+                Subtítulos {{ subsOn() ? 'ON' : 'OFF' }}
+              </button>
+
+              <button
+                type="button"
+                (click)="changeSubLang()"
+                class="rounded-lg border border-zinc-300 px-2.5 py-1.5 text-xs font-bold uppercase text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
+                [attr.aria-label]="'Cambiar idioma de subtítulos, actual ' + subLang()"
+              >
+                {{ subLang() }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-300">
+            {{ videoInfo.album }}
+          </p>
+          <h3 class="mt-1 font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-zinc-900 dark:text-white">
+            {{ videoInfo.title }}
+          </h3>
+        </div>
+      </div>
+
+      <!-- Capítulos e información interactiva -->
+      <div class="flex flex-col gap-5 lg:col-span-4">
+        <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
+          <h3 class="mb-3 font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-zinc-900 dark:text-white">
+            Capítulos
+          </h3>
+          <ol class="space-y-1.5">
+            @for (c of capitulos; track c.id; let i = $index) {
+              <li>
+                <button
+                  type="button"
+                  (click)="goTo(c.time)"
+                  [disabled]="showQuiz() || !!videoError()"
+                  [attr.aria-current]="capActivo() === c.id ? 'true' : null"
+                  class="flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs transition disabled:opacity-50"
+                  [class]="
+                    capActivo() === c.id
+                      ? 'border-amber-600 bg-amber-400/15 font-bold text-amber-700 dark:text-amber-300'
+                      : 'border-zinc-200 text-zinc-700 hover:border-amber-600 dark:border-zinc-800 dark:text-zinc-300'
+                  "
+                >
+                  <span>{{ i + 1 }}. {{ c.titulo }}</span>
+                  <span class="font-mono">{{ formatTime(c.time) }}</span>
+                </button>
+              </li>
+            }
+          </ol>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950">
+          <h3 class="mb-3 font-['Bebas_Neue'] text-2xl uppercase tracking-wider text-zinc-900 dark:text-white">
+            Datos del concierto
+          </h3>
+          <ul class="space-y-2">
+            @for (d of datos; track d.id) {
+              <li>
+                <button
+                  type="button"
+                  (click)="goTo(d.start)"
+                  [disabled]="showQuiz() || !!videoError()"
+                  class="w-full rounded-lg border p-3 text-left transition disabled:opacity-50"
+                  [class]="
+                    datoActivo()?.id === d.id
+                      ? 'border-amber-600 bg-amber-400/15'
+                      : 'border-zinc-200 hover:border-amber-600 dark:border-zinc-800'
+                  "
+                >
+                  <p class="text-xs font-bold text-amber-700 dark:text-amber-300">
+                    {{ d.titulo }} · {{ formatTime(d.start) }}
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{{ d.texto }}</p>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
